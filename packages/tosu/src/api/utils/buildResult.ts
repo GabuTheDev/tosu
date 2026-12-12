@@ -324,8 +324,7 @@ const buildLazerTourneyData = (
                         katu: client.score!.statistics.good,
                         50: client.score!.statistics.meh,
                         0: client.score!.statistics.miss,
-                        // TODO: ADD SLIDERBREAKS
-                        sliderBreaks: 0,
+                        sliderBreaks: 0, // Not exposed by lazer spectator score info.
                         grade: {
                             current: calculateGrade({
                                 isLazer: true,

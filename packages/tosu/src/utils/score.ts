@@ -36,7 +36,8 @@ export function calculateMaxAchievableScore(
     // If the current score is a legacy score and std, calculate the max achievable score.
     // This is required because std pp calculation uses legacy score values for miss estimation.
     // See https://osu.ppy.sh/wiki/en/Gameplay/Score/ScoreV1/osu%21 for formula reference.
-    // REMOVE: When there are proper way to calculate total score.
+    // Approximates the legacy ScoreV1 total score; a proper implementation needs a
+    // port of osu!'s OsuLegacyScoreSimulator.
     if (current.isLegacyScore && beatmap.mode === 0) {
         // Combo multiplier sum base in remaining section.
         const comboMultiplierBase =
@@ -198,10 +199,10 @@ function getMaxHit(mode: number, score: ScoreInfoData) {
 }
 
 /**
- * Approximate the total accuracy score for osu! based on hit objects.
- * The returned accuracy score doesn't include any bonus scores.
- *
- * REMOVE: When there are proper way to calculate total score.
+ * Approximate the accuracy portion of osu!'s legacy ScoreV1 total score.
+ * The returned value doesn't include bonus scores and is only used to project
+ * max achievable legacy scores. A proper implementation needs a port of osu!'s
+ * OsuLegacyScoreSimulator.
  */
 function stdMaxAccScore(diff: DifficultyAttrsData): number {
     return (

@@ -2160,7 +2160,7 @@ export class LazerMemory extends AbstractMemory<LazerPatternData> {
         );
     }
 
-    // FIXME: not finished
+    // FIXME: this still uses hardcoded InputTrigger field offsets; finish the offsets migration.
     private readKeyTrigger(trigger: number): KeyCounter {
         const activationCountBindable = this.process.readIntPtr(
             trigger + 0x208

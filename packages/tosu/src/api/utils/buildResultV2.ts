@@ -605,8 +605,7 @@ const buildLazerTourneyData = (
                                 client.score!.mode,
                                 client.score!.statistics
                             ),
-                            // TODO: ADD SLIDERBREAKS
-                            sliderBreaks: 0
+                            sliderBreaks: 0 // Not exposed by lazer spectator score info.
                         },
 
                         // not supported
