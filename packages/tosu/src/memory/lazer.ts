@@ -83,8 +83,6 @@ export interface Offsets {
     GameBaseVtable?: number;
     'osu.Game.OsuGame': {
         osuLogo: number;
-        // TODO: Remove old field after 6~ months
-        ScreenStack?: number;
         '<ScreenStack>k__BackingField': number;
         channelManager: number;
         '<frameworkConfig>k__BackingField': number;
@@ -110,14 +108,6 @@ export interface Offsets {
         realm: number;
     };
     'osu.Game.Screens.Select.SongSelect': {
-        '<game>k__BackingField': number;
-    };
-    // TODO: Remove old field after 6~ months
-    'osu.Game.Screens.Select.SoloSongSelect'?: {
-        '<game>k__BackingField': number;
-    };
-    // TODO: Remove old field after 6~ months
-    'osu.Game.Screens.SelectV2.SoloSongSelect'?: {
         '<game>k__BackingField': number;
     };
     'osu.Game.Screens.Play.SubmittingPlayer': {
@@ -583,10 +573,7 @@ export class LazerMemory extends AbstractMemory<LazerPatternData> {
     private screenStack() {
         return this.process.readIntPtr(
             this.gameBase() +
-                (this.offsets['osu.Game.OsuGame'].ScreenStack ||
-                    this.offsets['osu.Game.OsuGame'][
-                        '<ScreenStack>k__BackingField'
-                    ])
+                this.offsets['osu.Game.OsuGame']['<ScreenStack>k__BackingField']
         );
     }
 
@@ -594,11 +581,7 @@ export class LazerMemory extends AbstractMemory<LazerPatternData> {
         return (
             this.process.readIntPtr(
                 address +
-                    (this.offsets['osu.Game.Screens.Select.SoloSongSelect'] ||
-                        this.offsets[
-                            'osu.Game.Screens.SelectV2.SoloSongSelect'
-                        ] ||
-                        this.offsets['osu.Game.Screens.Select.SongSelect'])[
+                    this.offsets['osu.Game.Screens.Select.SongSelect'][
                         '<game>k__BackingField'
                     ]
             ) === this.gameBase()
