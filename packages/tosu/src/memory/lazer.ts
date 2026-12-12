@@ -1929,9 +1929,8 @@ export class LazerMemory extends AbstractMemory<LazerPatternData> {
                 this.offsets['osu.Game.Users.UserStatistics'].PP +
                 0x8;
 
-            // TODO: read ulong instead long
             pp = numberFromDecimal(
-                this.process.readLong(ppDecimal + 0x8),
+                this.process.readULong(ppDecimal + 0x8),
                 this.process.readUInt(ppDecimal + 0x4),
                 this.process.readInt(ppDecimal)
             );

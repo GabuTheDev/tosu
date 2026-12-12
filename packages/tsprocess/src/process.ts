@@ -201,6 +201,11 @@ export class Process {
         return ProcessUtils.readLong(this.handle, this.bitness, address);
     }
 
+    readULong(address: number): number {
+        const value = this.readLong(address);
+        return value < 0 ? value + 2 ** 64 : value;
+    }
+
     readFloat(address: number): number {
         return ProcessUtils.readFloat(this.handle, this.bitness, address);
     }
