@@ -24,6 +24,8 @@ export const calculateAccuracy = (params: {
         meh: number;
         /** h0 */
         miss: number;
+        /** catch: missed droplets */
+        smallTickMiss?: number;
     };
 }) => {
     const hits = params.statistics;
@@ -48,7 +50,11 @@ export const calculateAccuracy = (params: {
 
         case 2: {
             const totalHits =
-                hits.great + hits.ok + hits.meh + hits.good + hits.miss;
+                hits.great +
+                hits.ok +
+                hits.meh +
+                hits.miss +
+                (hits.smallTickMiss ?? 0);
             if (totalHits === 0) break;
 
             numerator = hits.great + hits.ok + hits.meh;
