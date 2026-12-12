@@ -180,6 +180,11 @@ export class Process {
         return ProcessUtils.readShort(this.handle, this.bitness, address);
     }
 
+    readUShort(address: number): number {
+        const value = this.readShort(address);
+        return value < 0 ? value + 0x10000 : value;
+    }
+
     readInt(address: number): number {
         return ProcessUtils.readInt(this.handle, this.bitness, address);
     }
