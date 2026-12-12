@@ -124,6 +124,7 @@ function populateMaxHits(
         mode,
         score,
         getMaxHit(mode, max) -
+            (mode === 3 ? current.greats : 0) -
             current.goods -
             current.oks -
             current.mehs -
