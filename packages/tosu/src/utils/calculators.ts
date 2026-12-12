@@ -102,7 +102,8 @@ export const calculateGrade = (params: {
     statistics: Statistics;
 }): string => {
     const silver = params.mods.some(
-        (mod) => mod.acronym === 'FL' || mod.acronym === 'HD'
+        (mod) =>
+            mod.acronym === 'FL' || mod.acronym === 'HD' || mod.acronym === 'FI'
     );
 
     const accuracy = params.accuracy / 100;
