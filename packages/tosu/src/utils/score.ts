@@ -12,6 +12,7 @@ import type {
  * @param curDiff Current difficulty attributes.
  * @param max Maximum possible score.
  * @param beatmapDiff Current beatmap difficulty attributes.
+ * @param missedSliderTails Slider tails that are already missed and cannot be recovered.
  */
 export function calculateMaxAchievableScore(
     beatmap: PlayBeatmap,
@@ -19,9 +20,15 @@ export function calculateMaxAchievableScore(
     current: ScoreInfoData,
     curDiff: DifficultyAttrsData,
     max: ScoreInfoData,
-    beatmapDiff: DifficultyAttrsData
+    beatmapDiff: DifficultyAttrsData,
+    missedSliderTails = 0
 ): ScoreInfoData {
     const score = populateMaxHits(beatmap.mode, current, curDiff, max);
+    if (beatmap.mode === 0 && missedSliderTails > 0) {
+        const tails = Math.min(missedSliderTails, current.misses);
+        score.greats += tails;
+        score.misses -= tails;
+    }
     // Calculate max achievable combo using current max combo or current combo plus remaining combo
     const remainingCombo = max.maxCombo - curDiff.maxCombo;
     score.maxCombo = Math.max(score.maxCombo, combo + remainingCombo);

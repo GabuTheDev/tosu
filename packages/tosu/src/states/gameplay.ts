@@ -893,7 +893,8 @@ export class Gameplay extends AbstractState {
                         scoreInfo,
                         currDiff,
                         beatmapPP.maxScore,
-                        beatmapPP.difficultyAttributes.getData()
+                        beatmapPP.difficultyAttributes.getData(),
+                        this.getMissedSliderTails(menu.checksum)
                     )
                 );
 
