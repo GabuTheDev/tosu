@@ -137,8 +137,21 @@ export const calculateGrade = (params: {
 
             case 3: {
                 if (accuracy === 1) rank = silver ? 'XH' : 'X';
-                else if (accuracy >= 0.95) rank = silver ? 'SH' : 'S';
-                else if (accuracy >= 0.9) rank = 'A';
+                else if (accuracy >= 0.95) {
+                    const anyImperfect =
+                        params.statistics.good > 0 ||
+                        params.statistics.ok > 0 ||
+                        params.statistics.meh > 0 ||
+                        params.statistics.miss > 0;
+
+                    rank = anyImperfect
+                        ? silver
+                            ? 'SH'
+                            : 'S'
+                        : silver
+                          ? 'XH'
+                          : 'X';
+                } else if (accuracy >= 0.9) rank = 'A';
                 else if (accuracy >= 0.8) rank = 'B';
                 else if (accuracy >= 0.7) rank = 'C';
                 else rank = 'D';
