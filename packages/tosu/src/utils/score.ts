@@ -97,6 +97,43 @@ export function calculateFcScore(
 }
 
 /**
+ * Calculate the score for the map as it stands now, assuming no misses and
+ * full combo for every object played so far. Objects after the current
+ * progress are ignored. This is StreamCompanion's live `noChokePp`.
+ * @param beatmap Current beatmap.
+ * @param current Current score data.
+ * @param curDiff Difficulty attributes of the objects played so far.
+ */
+export function calculateCurrentFcScore(
+    beatmap: PlayBeatmap,
+    current: ScoreInfoData,
+    curDiff: DifficultyAttrsData
+): ScoreInfoData {
+    const score = { ...current };
+
+    score.maxCombo = curDiff.maxCombo;
+
+    // Remove misses and combo breaks, replacing them with maximum hits.
+    setMaxHit(
+        beatmap.mode,
+        score,
+        getMaxHit(beatmap.mode, score) + current.misses + current.comboBreaks
+    );
+    score.comboBreaks = 0;
+    score.misses = 0;
+
+    // Assume every slider and tick played so far was hit.
+    score.sliderEndHits = curDiff.nSliders;
+    score.largeTickHits += current.largeTickMisses;
+    score.largeTickMisses = 0;
+    score.smallTickHits += current.smallTickMisses;
+    score.smallTickMisses = 0;
+
+    score.accuracy = beatmap.calculateAccuracy(score);
+    return score;
+}
+
+/**
  * Populate the remaining maximum hit results for the current beatmap
  * @param mode Current game mode.
  * @param current Current score data.

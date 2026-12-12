@@ -54,7 +54,7 @@ export const buildResult = (instanceManager: InstanceManager): ApiAnswer => {
         osuIsRunning: 1,
         chatIsEnabled: global.chatStatus > 0 ? 1 : 0,
         ingameInterfaceIsEnabled: global.showInterface ? 1 : 0,
-        isBreakTime: 0, // TODO
+        isBreakTime: beatmapPP.isBreak ? 1 : 0,
 
         banchoIsConnected: user.rawLoginStatus === 65793 ? 1 : 0,
         banchoId: user.id,
@@ -269,7 +269,7 @@ export const buildResult = (instanceManager: InstanceManager): ApiAnswer => {
         strainPpIfMapEndsNow: fixDecimals(
             beatmapPP.currPPAttributes.ppDifficulty
         ),
-        noChokePp: fixDecimals(beatmapPP.currAttributes.fcPP), // TODO: idk if it's correct
+        noChokePp: fixDecimals(beatmapPP.currAttributes.currentFcPP),
 
         skin: global.skinFolder,
         skinPath: global.skinFolder,
@@ -292,7 +292,7 @@ export const buildResult = (instanceManager: InstanceManager): ApiAnswer => {
         source: '',
 
         starsNomod: -1,
-        comboLeft: -1, // TODO: we dont have that
+        comboLeft: beatmapPP.currAttributes.remainingCombo,
 
         localTime: 0,
         localTimeISO: '0',

@@ -15,7 +15,11 @@ import type {
 import { calculateGrade } from '@/utils/calculators';
 import { defaultCalculatedMods } from '@/utils/osuMods';
 import { type CalculateMods } from '@/utils/osuMods.types';
-import { calculateFcScore, calculateMaxAchievableScore } from '@/utils/score';
+import {
+    calculateCurrentFcScore,
+    calculateFcScore,
+    calculateMaxAchievableScore
+} from '@/utils/score';
 
 export const defaultStatistics = {
     miss: 0,
@@ -877,12 +881,22 @@ export class Gameplay extends AbstractState {
             );
 
             const currDiff = currDiffAttrs.getData();
+            beatmapPP.currAttributes.remainingCombo = Math.max(
+                beatmapPP.calculatedMapAttributes.maxCombo - currDiff.maxCombo,
+                0
+            );
             beatmapPP.updateCurrentAttributes(
                 currDiff.stars,
                 currPerformance.pp
             );
 
             beatmapPP.updatePPAttributes('curr', currPerformance);
+
+            const currentFcPerformance = currentBeatmap.calculatePerformance(
+                currDiffAttrs,
+                calculateCurrentFcScore(currentBeatmap, scoreInfo, currDiff)
+            );
+            beatmapPP.currAttributes.currentFcPP = currentFcPerformance.pp;
 
             const maxAchievablePerformance =
                 currentBeatmap.calculatePerformance(
